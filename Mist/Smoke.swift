@@ -1,6 +1,7 @@
 #if DEBUG
 import Foundation
 import WebKit
+import UIKit
 
 @MainActor
 enum Smoke {
@@ -11,6 +12,11 @@ enum Smoke {
     static func run(_ model: Session) async {
         let args = ProcessInfo.processInfo.arguments
         guard args.contains("--verify") else { return }
+        guard let wall = UIImage(named: "Lagoon"), let mark = UIImage(named: "Mark"),
+              wall.size.height > 500, mark.size.width >= 60 else {
+            record("FAIL artwork")
+            return
+        }
         if args.contains("--privacy") {
             model.sheet = .privacy
             record("PASS privacy")

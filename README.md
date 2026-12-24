@@ -2,6 +2,12 @@
 
 iPhone 上的中文隐私浏览器，适用于 iOS 17.0 或更高版本。使用原生 SwiftUI、WebKit 和系统数据保护。应用内没有第三方 SDK、账号系统或遥测。
 
+[下载最新版未签名 IPA](https://github.com/xgou85662-ui/Mist-Isle-iOS/releases/latest/download/Mist-unsigned.ipa) · [发布记录与截图](https://github.com/xgou85662-ui/Mist-Isle-iOS/releases) · [SHA-256](https://github.com/xgou85662-ui/Mist-Isle-iOS/releases/latest/download/Mist-unsigned.sha256)
+
+每次向 main 推送后，GitHub Actions 构建并检查应用。检查及模拟器测试通过后，自动在 Releases 中创建一个新版本。旧版保留在发布记录里。
+
+[首页截图](https://github.com/xgou85662-ui/Mist-Isle-iOS/releases/latest/download/home.png) · [隐私防护](https://github.com/xgou85662-ui/Mist-Isle-iOS/releases/latest/download/privacy.png) · [设置](https://github.com/xgou85662-ui/Mist-Isle-iOS/releases/latest/download/settings.png)
+
 ## 开始浏览
 
 - 点起始页的搜索框，直接输入网址或关键词。默认搜索引擎为 DuckDuckGo，点搜索框上方的引擎名称可换成必应、Google 或百度。输入时不向搜索引擎请求建议。

@@ -6,13 +6,13 @@ on:
     inputs:
       runner:
         type: choice
-        default: macos-15-intel
+        default: macos-15
         options: [macos-15-intel, macos-15]
 permissions:
   contents: read
 jobs:
   archive:
-    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
@@ -38,3 +38,43 @@ jobs:
           path: ${{ runner.temp }}/screens/
           retention-days: 14
           if-no-files-found: warn
+  publish:
+    needs: archive
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: mist-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: unsigned-ipa
+          path: release
+      - uses: actions/download-artifact@v6
+        with:
+          name: screens
+          path: screens
+      - name: Publish tested iPhone build
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha256sum -c ./*.sha256
+          mv ./*.ipa Mist-unsigned.ipa
+          sha256sum Mist-unsigned.ipa > Mist-unsigned.sha256
+          tag="build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          latest=true
+          previous="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
+          if [[ "$previous" =~ ^build-([0-9]+)-([0-9]+)$ ]]; then
+            if (( BASH_REMATCH[1] > GITHUB_RUN_NUMBER )); then latest=false; fi
+          fi
+          gh release create "$tag" Mist-unsigned.ipa Mist-unsigned.sha256 ../screens/*.png \
+            --target "$GITHUB_SHA" --latest="$latest" \
+            --title "雾屿 · iPhone 版 #${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" \
+            --notes "适用于 iOS 17.0 及以上。请下载 Mist-unsigned.ipa，用 Sideloadly 或 AltStore 自签后安装。免费 Apple ID 通常每 7 天需要续签。默认切到后台立即清理标签页，可在设置里修改。附 SHA-256 校验文件与模拟器截图。构建记录 https://github.com/$GH_REPO/actions/runs/$GITHUB_RUN_ID"

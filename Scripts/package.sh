@@ -10,9 +10,10 @@ zip -qry Mist-1.0-unsigned.ipa Payload
 unzip -tq Mist-1.0-unsigned.ipa
 test -e Payload/Mist.app/Info.plist
 test -e Payload/Mist.app/PeterLowe.txt
-test -e Payload/Mist.app/Lagoon.png
+test -s Payload/Mist.app/Assets.car
+xcrun assetutil --info Payload/Mist.app/Assets.car > "$RUNNER_TEMP/asset-list.json"
+for name in Lagoon Mark; do grep -F "\"$name\"" "$RUNNER_TEMP/asset-list.json"; done
 test -e Payload/Mist.app/PrivacyInfo.xcprivacy
-test -e Payload/Mist.app/Assets.car
 test -x Payload/Mist.app/Mist
 if unzip -Z1 Mist-1.0-unsigned.ipa | grep -E '(_CodeSignature/|embedded.mobileprovision)'; then exit 1; fi
 if codesign --verify Payload/Mist.app 2>/dev/null; then exit 1; fi
