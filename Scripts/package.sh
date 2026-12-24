@@ -17,6 +17,6 @@ test -x Payload/Mist.app/Mist
 if unzip -Z1 Mist-1.0-unsigned.ipa | grep -E '(_CodeSignature/|embedded.mobileprovision)'; then exit 1; fi
 if codesign --verify Payload/Mist.app 2>/dev/null; then exit 1; fi
 plutil -p Payload/Mist.app/Info.plist
-lipo -verify_arch arm64 Payload/Mist.app/Mist
+lipo Payload/Mist.app/Mist -verify_arch arm64
 shasum -a 256 Mist-1.0-unsigned.ipa > Mist-1.0-unsigned.sha256
 cat Mist-1.0-unsigned.sha256

@@ -19,8 +19,8 @@ iPhone 上的中文隐私浏览器，适用于 iOS 17.0 或更高版本。使用
 
 ## 构建和安装
 
-1. 在 Mac 上准备 Xcode 26.6 和 XcodeGen，在根目录运行 `xcodegen generate`，再打开 `Mist.xcodeproj`。
-2. GitHub Actions 的 [Mist iOS](https://github.com/xgou85662-ui/Mist-Isle-iOS/actions/workflows/build-unsigned-ipa.yml) 使用固定的 macOS 26 和 Xcode 26.6。archive 作业运行离线检查、禁用代码签名、生成 Payload 并检查 IPA。simulator 作业执行模拟器检查并上传界面截图。
+1. 在 Mac 上准备 Xcode 16.4 和 XcodeGen，在根目录运行 `xcodegen generate`，再打开 `Mist.xcodeproj`。
+2. GitHub Actions 的 [Mist iOS](https://github.com/xgou85662-ui/Mist-Isle-iOS/actions/workflows/build-unsigned-ipa.yml) 使用固定的 macOS 15 和 Xcode 16.4。archive 作业运行离线检查、禁用代码签名、生成 Payload 并检查 IPA。保存安装包后，工作流会执行模拟器检查并上传界面截图。
 3. 下载 `unsigned-ipa` 构件，解压外层 ZIP，保留 IPA 原文件。未签名 IPA 需要用 [Sideloadly](https://sideloadly.io/) 或 [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore) 自签后安装，免费 Apple ID 通常需要每 7 天重新签名。
 
 ## 资源来源

@@ -5,8 +5,8 @@ xcrun simctl list devices available
 device="$(xcrun simctl list -j devices available | python3 -c '
 import json, sys
 devices = json.load(sys.stdin)["devices"]
-pool = [device for key, entries in devices.items() if "iOS-26-" in key for device in entries if "iPhone" in device["name"]]
-print(next((item for item in pool if item["name"]=="iPhone 17 Pro"),pool[0])["udid"])
+pool = [device for key, entries in devices.items() if "iOS-18-" in key for device in entries if "iPhone" in device["name"]]
+print(next((item for item in pool if item["name"]=="iPhone 16 Pro"),pool[0])["udid"])
 ')"
 xcrun simctl boot "$device"
 xcodebuild build -quiet -project Mist.xcodeproj -scheme Mist -configuration Debug \
