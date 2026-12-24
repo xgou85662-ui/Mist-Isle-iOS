@@ -63,7 +63,7 @@ struct Page: View {
                             Text(tab.host).lineLimit(2)
                             Text(error).font(.callout).foregroundStyle(Color.soft).multilineTextAlignment(.center)
                             HStack {
-                                Button("回起始页") { store.remove(tab) }.buttonStyle(.bordered)
+                                Button("关闭标签页") { store.remove(tab) }.buttonStyle(.bordered)
                                 Button("重试") { tab.refresh() }.buttonStyle(.borderedProminent).foregroundStyle(Color.night)
                             }
                         }.padding(24)

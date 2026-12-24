@@ -32,8 +32,11 @@ enum Smoke {
             guard !a.isPersistent else { record("FAIL persistent data store"); return }
             await a.httpCookieStore.setCookie(cookie)
             let initial = await a.httpCookieStore.allCookies()
-            model.newTab()
+            first.setStrict(true)
+            model.newTab(nil, keepStrict: first.strict)
             let second = model.active
+            guard second.strict else { record("FAIL strict mode inheritance"); return }
+            first.setStrict(false)
             let b = second.testView().configuration.websiteDataStore
             let peer = await b.httpCookieStore.allCookies()
             guard initial.contains(where: { $0.name == "isolated" }), !peer.contains(where: { $0.name == "isolated" }),

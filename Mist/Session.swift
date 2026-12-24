@@ -75,7 +75,7 @@ final class Session: ObservableObject {
         tab.setStrict(defaultStrict)
         tab.openTab = { [weak self, weak tab] url in
             guard let self, self.active === tab else { return }
-            self.newTab(url)
+            self.newTab(url, keepStrict: tab?.strict ?? false)
         }
         tab.notify = { [weak self, weak tab] text in
             guard let self, self.active === tab else { return }
@@ -92,10 +92,11 @@ final class Session: ObservableObject {
         }
     }
 
-    func newTab(_ url: URL? = nil) {
+    func newTab(_ url: URL? = nil, keepStrict: Bool = false) {
         sheet = nil
         let created = Tab(rules)
         connect(created)
+        if keepStrict { created.setStrict(true) }
         tabs.append(created)
         switchTo(created)
         if let url { created.load(url) }

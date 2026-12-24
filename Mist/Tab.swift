@@ -14,7 +14,6 @@ final class Tab: NSObject, ObservableObject, Identifiable, WKNavigationDelegate,
     @Published private(set) var canForward = false
     @Published private(set) var filter = true
     @Published private(set) var strict = false
-    @Published private(set) var trimmed = 0
     @Published var failure: String?
     var notify: ((String) -> Void)?
     var openTab: ((URL) -> Void)?
@@ -94,7 +93,6 @@ final class Tab: NSObject, ObservableObject, Identifiable, WKNavigationDelegate,
     func load(_ target: URL) {
         guard !closed, let secure = Address.web(target) else { return }
         let dest = Address.clean(secure)
-        if secure != dest { trimmed += 1 }
         requested = dest
         failure = nil
         let view = web ?? createView()
@@ -136,13 +134,17 @@ final class Tab: NSObject, ObservableObject, Identifiable, WKNavigationDelegate,
 
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
                  preferences: WKWebpagePreferences, decisionHandler: @escaping (WKNavigationActionPolicy, WKWebpagePreferences) -> Void) {
-        preferences.allowsContentJavaScript = !strict
+        if action.targetFrame?.isMainFrame == true { preferences.allowsContentJavaScript = !strict }
         guard !closed, let raw = action.request.url else {
             decisionHandler(.cancel, preferences)
             return
         }
         let isMain = action.targetFrame?.isMainFrame == true
         let newWindow = action.targetFrame == nil
+        if strict && !isMain && !newWindow {
+            decisionHandler(.cancel, preferences)
+            return
+        }
         if !isMain && !newWindow && ["about","blob","data"].contains(raw.scheme?.lowercased() ?? "") {
             decisionHandler(.allow, preferences)
             return

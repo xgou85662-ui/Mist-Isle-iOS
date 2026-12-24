@@ -72,7 +72,7 @@ struct AddressPanel: View {
                 HStack {
                     Button { store.copyLink() } label: { Label("复制链接", systemImage: "doc.on.doc") }
                     Spacer()
-                    Button { store.newTab(url) } label: { Label("在新标签页打开", systemImage: "plus.square.on.square") }
+                    Button { store.newTab(url, keepStrict: tab.strict) } label: { Label("在新标签页打开", systemImage: "plus.square.on.square") }
                 }.font(.subheadline).padding(.top, 6)
             }
             Spacer()
