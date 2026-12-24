@@ -1,0 +1,13 @@
+.local/
+交付/
+*.xcodeproj/
+*.xcworkspace/
+*.xcarchive/
+*.ipa
+DerivedData/
+.DS_Store
+*.mobileprovision
+*.p12
+*.pem
+*.key
+.env

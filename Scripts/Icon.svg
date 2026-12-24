@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="sky" x2=".28" y2="1"><stop stop-color="#0c3651"/><stop offset="1" stop-color="#040e21"/></linearGradient>
+<linearGradient id="jade" x1=".4" y1="0" x2=".8" y2="1"><stop stop-color="#d2fff5"/><stop offset=".42" stop-color="#64edd4"/><stop offset="1" stop-color="#22aebf"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H1024V1024H0Z"/>
+<path fill="url(#jade)" fill-rule="evenodd" d="M512 124C618 195 745 226 830 242V455C830 674 695 816 512 902C329 816 194 674 194 455V242C279 226 406 195 512 124Z M512 208C587 256 702 289 757 301V453Q757 496 749 533L646 420Q631 404 616 420L561 482L453 347Q438 329 423 348L277 535Q267 494 267 453V301C322 289 437 256 512 208Z M308 621Q326 656 346 676Q477 627 680 671Q703 645 723 607Q492 554 308 621Z M398 731Q447 777 512 811Q580 775 624 733Q507 699 398 731Z"/>
+<circle cx="573" cy="347" r="42" fill="#d2fff5"/>
+</svg>
