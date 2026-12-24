@@ -214,3 +214,9 @@ struct WebSurface: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView { web }
     func updateUIView(_ view: WKWebView, context: Context) {}
 }
+
+#if DEBUG
+extension Tab {
+    func testView() -> WKWebView { web ?? createView() }
+}
+#endif

@@ -6,14 +6,37 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  archive:
     runs-on: macos-15
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: sudo xcode-select -s /Applications/Xcode_16.4.app
+      - run: bash Scripts/ios.sh
       - run: bash Scripts/check.sh
-      - name: Check iOS sources
-        run: xcrun swiftc -typecheck -target arm64-apple-ios17.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" Mist/*.swift
+      - run: bash Scripts/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: |
+            ${{ runner.temp }}/out/*.ipa
+            ${{ runner.temp }}/out/*.sha256
+          retention-days: 30
+          if-no-files-found: error
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash Scripts/ios.sh
+      - run: bash Scripts/smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: ${{ runner.temp }}/screens/
+          retention-days: 14
+          if-no-files-found: warn
